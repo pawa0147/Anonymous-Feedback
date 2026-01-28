@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register - Feedback Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Create Account</h1>
+      <p class="subtitle">Register with your college email & roll number.</p>
+
+      <form id="registerForm">
+        <label>
+          Full Name
+          <input type="text" id="name" placeholder="Enter full name" required />
+        </label>
+
+        <label>
+          Roll Number
+          <input type="text" id="roll" placeholder="Enter roll number" required />
+        </label>
+
+        <label>
+          Email
+          <input type="email" id="email" placeholder="Enter email" required />
+        </label>
+
+        <label>
+          Password
+          <input type="password" id="password" placeholder="Minimum 6 characters" required />
+        </label>
+
+        <button class="btn primary" type="submit">Register</button>
+      </form>
+
+      <div class="link">
+        Already have an account? <a href="index.html">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="register.js"></script>
+</body>
+</html>

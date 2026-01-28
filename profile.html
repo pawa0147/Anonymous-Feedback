@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile - Feedback Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span>🎓</span>
+      <span>Student Feedback</span>
+    </div>
+    <button id="logoutBtn" class="btn secondary" style="width:auto;">Logout</button>
+  </header>
+
+  <div class="dashboard">
+    <!-- Left: Profile -->
+    <aside class="panel">
+      <h2>Student Profile</h2>
+
+      <div class="profileRow">
+        <span style="color:var(--muted)">Name</span>
+        <b id="pName">—</b>
+      </div>
+
+      <div class="profileRow">
+        <span style="color:var(--muted)">Roll</span>
+        <b id="pRoll">—</b>
+      </div>
+
+      <div class="profileRow">
+        <span style="color:var(--muted)">Email</span>
+        <b id="pEmail">—</b>
+      </div>
+
+      <div class="badge">
+        ✅ Feedback is anonymous by default.  
+        Offensive/illegal language may reveal identity to admin.
+      </div>
+    </aside>
+
+    <!-- Right: Tabs + Subjects + Feedback -->
+    <main class="panel">
+      <div class="tabs">
+        <button class="tabBtn active" id="theoryTab">Theory</button>
+        <button class="tabBtn" id="labTab">Lab</button>
+      </div>
+
+      <h2 id="sectionTitle">Theory Subjects</h2>
+      <p class="subtitle">Select a subject to submit feedback.</p>
+
+      <div id="subjectGrid" class="subjectGrid"></div>
+
+      <!-- Feedback Form -->
+      <div id="feedbackBox" class="hidden" style="margin-top:18px;">
+        <div class="formTitle">
+          <h3 id="selectedSubject">Subject</h3>
+          <button id="closeFormBtn" class="btn secondary" style="width:auto;">✖ Close</button>
+        </div>
+
+        <form id="feedbackForm">
+          <p class="smallNote">Rate this subject from 1 (low) to 5 (excellent)</p>
+
+          <div class="rating" id="ratingGroup"></div>
+
+          <label>
+            Comments
+            <textarea id="comment" placeholder="Write your feedback here…"></textarea>
+          </label>
+
+          <div class="smallNote">
+            ⚠️ Offensive/illegal language will reveal identity to administrator.
+          </div>
+
+          <div class="row" style="margin-top:12px;">
+            <button type="reset" class="btn secondary">Clear</button>
+            <button type="submit" class="btn primary">Submit</button>
+          </div>
+        </form>
+      </div>
+
+    </main>
+  </div>
+
+  <script type="module" src="profile.js"></script>
+</body>
+</html>

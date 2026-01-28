@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - Feedbacks</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .adminWrap {
+      max-width: 1200px;
+      margin: 18px auto;
+      padding: 0 18px 18px;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .table th, .table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .table th {
+      background: var(--soft);
+      font-weight: 800;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .tag.red { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+    .tag.green { background: #ecfdf5; border-color: #bbf7d0; color: #166534; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .searchBox {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .searchBox input {
+      width: 260px;
+      margin: 0;
+    }
+
+    .miniBtn {
+      width: auto;
+      padding: 10px 12px;
+    }
+
+    @media(max-width: 700px){
+      .searchBox input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span>🛡️</span>
+      <span>Admin Panel</span>
+    </div>
+    <button id="adminLogoutBtn" class="btn secondary" style="width:auto;">Logout</button>
+  </header>
+
+  <div class="adminWrap">
+    <div class="toolbar">
+      <div>
+        <h2 style="margin:0;">Feedback Responses</h2>
+        <p class="subtitle" style="margin:6px 0 0;">
+          Students are shown as <b>Person 1, Person 2...</b> Identity reveals only for flagged feedback.
+        </p>
+      </div>
+
+      <div class="searchBox">
+        <input id="searchInput" type="text" placeholder="Search subject/comment..." />
+        <button id="refreshBtn" class="btn secondary miniBtn">Refresh</button>
+      </div>
+    </div>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Person</th>
+          <th>Section</th>
+          <th>Subject</th>
+          <th>Rating</th>
+          <th>Comment</th>
+          <th>Status</th>
+          <th>Identity (Only if flagged)</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="feedbackTableBody">
+        <tr>
+          <td colspan="8">Loading feedbacks...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script type="module" src="admin-panel.js"></script>
+</body>
+</html>
